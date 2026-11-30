@@ -1,43 +1,58 @@
-# Démo — Site vitrine boulangerie (Next.js)
+# Les Mies Dorées · boulangerie artisanale (démo)
 
-Site de démonstration pour le portfolio de Théo.dev. **Entreprise fictive** : « Les Mies Dorées » n'existe pas.
+Site vitrine pour une boulangerie de quartier, avec commande de gâteaux en ligne.
 
-## Ce que montre la démo
+**[Voir le site en ligne](https://demo-boulangerie-opal.vercel.app)**
 
-- Grand visuel d'accueil avec **statut « Ouvert / Fermé » en direct** (heure de Paris, prochaine ouverture)
-- Produits par catégorie (pains, viennoiseries, pâtisseries) avec prix
-- **Commande de gâteaux en ligne** : choix du gâteau, nombre de parts, date de retrait (48 h minimum, jours de fermeture bloqués), créneau, message sur le gâteau, total calculé en direct
-- Section savoir-faire, galerie, horaires et contact cliquables
-- Responsive, accessible au clavier, `noindex` (entreprise fictive)
+> Site de démonstration : « Les Mies Dorées » est une entreprise fictive. L'adresse et le téléphone sont faux, et aucune commande n'est réellement envoyée.
 
-## Photos
+## Fonctionnalités
 
-Toutes les photos viennent d'**Unsplash** (licence Unsplash : usage commercial gratuit, crédit apprécié). Elles sont chargées depuis le CDN d'Unsplash, redimensionnées à la bonne taille (voir `src/lib/unsplash-loader.ts`). Les crédits des photographes sont dans le pied de page.
+- **Commande de gâteaux en ligne** : choix du gâteau et du nombre de parts, date de retrait (48 h minimum, jours de fermeture bloqués), créneau, message sur le gâteau, total calculé en direct
+- **Statut « Ouvert / Fermé » en direct**, à l'heure de Paris, avec la prochaine ouverture
+- Produits par catégorie (pains, viennoiseries, pâtisseries) avec leurs prix
+- Savoir-faire, galerie, horaires, contact cliquable, mentions légales
+- Responsive (mobile d'abord) et accessible au clavier
 
-Pour un vrai client, remplace-les par **ses propres photos** dans `src/lib/data.ts` (objet `photos`). Pour des photos locales, mets-les dans `public/` et retire le loader personnalisé dans `next.config.ts`.
+## Performance
+
+Lighthouse mobile : **100** en performance, accessibilité, bonnes pratiques et SEO.
+
+## Stack
+
+- [Next.js 16](https://nextjs.org) (App Router, pages statiques) et React 19
+- TypeScript
+- Tailwind CSS 4
+- Polices auto-hébergées (Fontsource), photos servies par le CDN d'Unsplash
+- Hébergement sur [Vercel](https://vercel.com), redéployé à chaque push sur `main`
 
 ## Lancer en local
 
+Prérequis : Node.js 20 ou plus récent.
+
 ```bash
+git clone https://github.com/theocb13/demo-boulangerie.git
+cd demo-boulangerie
 npm install
 npm run dev
 ```
 
-Puis ouvre http://localhost:3000
+Puis ouvrir http://localhost:3000. Pour la version de production : `npm run build` puis `npm start`.
 
-## Mettre en ligne sur Vercel
+## Structure
 
-1. Pousse le dossier sur un dépôt GitHub.
-2. Sur vercel.com : « Add New → Project », importe le dépôt, clique sur Deploy.
-3. Récupère l'URL `…vercel.app` pour ton portfolio et passe-la dans PageSpeed Insights.
+| Fichier | Contenu |
+| --- | --- |
+| `src/lib/data.ts` | Textes, produits, gâteaux, horaires, coordonnées, photos |
+| `src/app/page.tsx` | Page d'accueil |
+| `src/components/CakeOrder.tsx` | Module de commande de gâteaux |
+| `src/components/OpenStatus.tsx` | Statut ouvert / fermé en direct |
+| `src/app/globals.css` | Couleurs et polices (bloc `@theme`) |
 
-## Adapter pour un vrai client
+## Crédits
 
-- **Textes, produits, gâteaux, horaires, coordonnées, photos** : `src/lib/data.ts`
-- **Couleurs et polices** : `src/app/globals.css` (bloc `@theme`)
-- **Commande réelle** : la démo n'envoie rien. Pour un client, brancher une route API + envoi d'email (Resend, Brevo…) ou un outil de click & collect.
-- **SEO** : retirer `robots: { index: false }` dans `src/app/layout.tsx` et ajouter les données structurées `Bakery` (schema.org).
+Photos : [Unsplash](https://unsplash.com) (licence Unsplash). Les photographes sont crédités dans le pied de page du site.
 
-## Stack
+## Auteur
 
-Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · polices DM Serif Display et Manrope (Fontsource)
+Conçu et développé par **Théo**, développeur web freelance à Toulon : [https://theo-dev-silk.vercel.app](https://theo-dev-silk.vercel.app).
