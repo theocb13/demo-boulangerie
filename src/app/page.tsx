@@ -331,7 +331,7 @@ export default function Home() {
           <div className="flex flex-col gap-4">
             <p className="font-display text-4xl">{bakery.name}</p>
             <p className="max-w-xs text-flour/70">Boulangerie-pâtisserie artisanale au Mourillon, à {bakery.city}. Levain naturel et farines du Sud depuis {bakery.founded}.</p>
-            <div className="flex gap-3" aria-label="Réseaux sociaux (démo)">
+            <div role="group" className="flex gap-3" aria-label="Réseaux sociaux (démo)">
               {[
                 { n: "Instagram", d: "M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Zm5 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm5.5-1.5h.01" },
                 { n: "Facebook", d: "M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H6.5v3.5H9V21h3.5v-8.5h2.7l.5-3.5h-3.2V6.8c0-.5.4-.8.8-.8H15Z" },
