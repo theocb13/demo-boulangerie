@@ -8,6 +8,7 @@
   --color-rust: #a4511c;
   --color-rust-dark: #87411a;
   --color-olive: #4d5a2f;
+  --color-honey: #e8b56a;
   --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "DM Serif Display", ui-serif, Georgia, serif;
 }
@@ -23,10 +24,90 @@ body {
   font-family: var(--font-sans);
 }
 
+::selection {
+  background: var(--color-rust);
+  color: #fff;
+}
+
 :focus-visible {
   outline: 2px solid var(--color-rust);
   outline-offset: 3px;
   border-radius: 6px;
+}
+
+/* Petit titre de section */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.eyebrow::before {
+  content: "✦";
+  font-size: 0.75rem;
+}
+
+/* Bandeau qui défile */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 45s linear infinite;
+}
+
+/* Macaron qui tourne */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin-slow 22s linear infinite;
+}
+
+/* Apparition douce au défilement (navigateurs compatibles uniquement) */
+@supports (animation-timeline: view()) {
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(2rem);
+    }
+  }
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+
+/* Entrée du héros */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+.rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Points de conduite de la carte */
+.leader {
+  flex: 1;
+  min-width: 1rem;
+  border-bottom: 1px dotted color-mix(in oklab, currentColor 40%, transparent);
+  transform: translateY(-0.3rem);
+}
+
+/* Texture papier légère */
+.paper {
+  background-image: radial-gradient(color-mix(in oklab, var(--color-crust) 7%, transparent) 1px, transparent 1px);
+  background-size: 18px 18px;
 }
 
 @media (prefers-reduced-motion: reduce) {

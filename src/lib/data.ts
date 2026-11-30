@@ -5,10 +5,14 @@ export const bakery = {
   name: "Les Mies Dorées",
   tagline: "Boulangerie · Pâtisserie",
   city: "Toulon",
-  address: "Adresse fictive — quartier du Mourillon, Toulon",
-  phone: "04 00 00 00 00",
-  phoneHref: "tel:+33400000000",
+  street: "8 avenue de l'Exemple",
+  postalCode: "83000",
+  address: "8 avenue de l'Exemple, 83000 Toulon",
+  phone: "01 23 45 67 89",
+  phoneHref: "tel:+33123456789",
   email: "bonjour@exemple.fr",
+  founded: 1998,
+  url: "https://demo-boulangerie-opal.vercel.app",
 };
 
 // Photos libres de droits — Licence Unsplash (usage commercial autorisé, crédit apprécié).
@@ -62,6 +66,42 @@ export const photos = {
     alt: "Pains et viennoiseries en boutique",
     credit: "Oliver Plattner",
     page: "https://unsplash.com/photos/Vua-n2U1N6c",
+  },
+  levain: {
+    src: u("photo-1767065887348-6e76f3338c80"),
+    alt: "Mains tenant une miche de pain au levain coupée en deux",
+    credit: "Diego Arenas de Rodrigo",
+    page: "https://unsplash.com/photos/les-mains-tenant-une-miche-de-pain-au-levain-fraichement-cuit-smHpLKXZJA8",
+  },
+  farine: {
+    src: u("photo-1732565649629-eb4932a1ec09"),
+    alt: "Boulanger en tablier saupoudrant de la farine sur le plan de travail",
+    credit: "Maite Paternain",
+    page: "https://unsplash.com/photos/une-personne-en-tablier-saupoudrant-de-farine-sur-une-table-SEb14_nBjc4",
+  },
+  faconnage: {
+    src: u("photo-1612884610549-ce221d92514a"),
+    alt: "Mains façonnant un pâton sur une table farinée",
+    credit: "Jeremy Yap",
+    page: "https://unsplash.com/photos/personne-tenant-de-la-pate-blanche-sur-une-table-en-bois-brun-h3tP-D2eABI",
+  },
+  miches: {
+    src: u("photo-1763297014734-e2ac58a6f3c0"),
+    alt: "Miches de pain artisanal à la croûte dorée",
+    credit: "Intrepid",
+    page: "https://unsplash.com/photos/plusieurs-miches-de-pain-artisanal-sur-un-etagere-a-la-place-1l2qWh-W5AU",
+  },
+  croissants: {
+    src: u("photo-1623334044303-241021148842"),
+    alt: "Croissants dorés posés les uns sur les autres",
+    credit: "Conor Brown",
+    page: "https://unsplash.com/photos/un-tas-de-croissants-qui-sont-sur-une-table-sqkXyyj4WdE",
+  },
+  rayons: {
+    src: u("photo-1587241321921-91a834d6d191"),
+    alt: "Boulanger devant des étagères remplies de pains",
+    credit: "Andy Li",
+    page: "https://unsplash.com/photos/homme-en-chemise-blanche-debout-devant-une-etagere-en-bois-marron-RndRFJ1v1kk",
   },
   gourmandises: {
     src: u("photo-1735447914666-91fe81d6776c"),
@@ -132,6 +172,25 @@ export const cakes: Cake[] = [
 ];
 
 export const partOptions = [4, 6, 8, 10, 12];
+
+export const timeline = [
+  { time: "2 h", title: "Le pétrissage", text: "Le levain, rafraîchi la veille, rejoint les farines du Sud. Pétrissage lent, pour une pâte qui respire.", photo: "farine" as const },
+  { time: "4 h", title: "Le façonnage", text: "Chaque pâton est pesé, façonné à la main puis grigné à la lame. Aucune machine ne fait ce geste à notre place.", photo: "faconnage" as const },
+  { time: "6 h 30", title: "La première fournée", text: "Cuisson sur sole, porte ouverte au quartier. Croissants et baguettes sortent ensemble, encore chantants.", photo: "croissants" as const },
+];
+
+export const bakes = [
+  { time: "6 h 30", what: "Baguettes & viennoiseries" },
+  { time: "11 h 30", what: "Pains spéciaux & fougasses" },
+  { time: "16 h 30", what: "Baguettes du soir" },
+];
+
+// Avis fictifs, pour la démonstration.
+export const reviews = [
+  { name: "Nathalie B.", text: "La meilleure tradition du quartier, croustillante jusqu'au soir. Le pain au levain tient toute la semaine.", product: "Baguette tradition" },
+  { name: "Thomas G.", text: "Commande d'un fraisier en ligne pour les 6 ans de ma fille : prêt à l'heure, magnifique, et pas trop sucré.", product: "Fraisier · 8 parts" },
+  { name: "Inès K.", text: "Le croissant aux amandes du dimanche matin est devenu un rituel familial. Accueil toujours souriant.", product: "Croissant aux amandes" },
+];
 
 // 0 = dimanche … 6 = samedi. null = fermé.
 export const openingHours: { day: string; dow: number; hours: [string, string] | null }[] = [
