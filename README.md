@@ -4,6 +4,8 @@ Site vitrine pour une boulangerie de quartier, avec commande de gâteaux en lign
 
 **[Voir le site en ligne](https://demo-boulangerie-opal.vercel.app)**
 
+![Aperçu du site](docs/apercu.png)
+
 > Site de démonstration : « Les Mies Dorées » est une entreprise fictive. L'adresse et le téléphone sont faux, et aucune commande n'est réellement envoyée.
 
 ## Fonctionnalités
