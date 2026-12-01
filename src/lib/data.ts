@@ -111,12 +111,13 @@ export const photos = {
   },
 };
 
-export type Product = { name: string; price: string; note?: string };
+export type Product = { id: string; name: string; price: number; note?: string; tag?: string };
 export type ProductCategory = {
   id: string;
   label: string;
   intro: string;
   photo: keyof typeof photos;
+  color: string; // fond de la carte (classe Tailwind)
   products: Product[];
 };
 
@@ -126,12 +127,13 @@ export const productCategories: ProductCategory[] = [
     label: "Pains",
     intro: "Au levain naturel, pétris chaque nuit avec des farines de meuniers de la région.",
     photo: "baguette",
+    color: "bg-butter",
     products: [
-      { name: "Baguette tradition", price: "1,30 €" },
-      { name: "Pain de campagne au levain", price: "4,20 €", note: "800 g" },
-      { name: "Pain complet aux graines", price: "4,80 €" },
-      { name: "Fougasse aux olives", price: "3,90 €" },
-      { name: "Pain d'épeautre", price: "5,10 €", note: "Le samedi" },
+      { id: "tradi", name: "Baguette tradition", price: 1.3, tag: "Star" },
+      { id: "campagne", name: "Campagne au levain", price: 4.2, note: "800 g" },
+      { id: "graines", name: "Complet aux graines", price: 4.8 },
+      { id: "fougasse", name: "Fougasse aux olives", price: 3.9 },
+      { id: "epeautre", name: "Pain d'épeautre", price: 5.1, note: "Le samedi" },
     ],
   },
   {
@@ -139,12 +141,13 @@ export const productCategories: ProductCategory[] = [
     label: "Viennoiseries",
     intro: "Pur beurre AOP, feuilletées à la main. Sorties du four dès 6 h 30.",
     photo: "viennoiseries",
+    color: "bg-rose",
     products: [
-      { name: "Croissant pur beurre", price: "1,30 €" },
-      { name: "Pain au chocolat", price: "1,45 €" },
-      { name: "Croissant aux amandes", price: "2,40 €" },
-      { name: "Chausson aux pommes", price: "2,20 €" },
-      { name: "Brioche tressée", price: "6,50 €" },
+      { id: "croissant", name: "Croissant pur beurre", price: 1.3, tag: "Star" },
+      { id: "chocolatine", name: "Pain au chocolat", price: 1.45 },
+      { id: "amandes", name: "Croissant aux amandes", price: 2.4 },
+      { id: "chausson", name: "Chausson aux pommes", price: 2.2 },
+      { id: "brioche", name: "Brioche tressée", price: 6.5, note: "Pour 6" },
     ],
   },
   {
@@ -152,15 +155,18 @@ export const productCategories: ProductCategory[] = [
     label: "Pâtisseries",
     intro: "Les classiques revisités au fil des saisons, avec des fruits du marché.",
     photo: "tarte",
+    color: "bg-mint",
     products: [
-      { name: "Tarte aux fruits de saison", price: "4,20 €", note: "La part" },
-      { name: "Éclair au chocolat", price: "3,50 €" },
-      { name: "Flan pâtissier", price: "3,20 €", note: "La part" },
-      { name: "Tropézienne", price: "4,50 €" },
-      { name: "Paris-brest", price: "4,80 €" },
+      { id: "tarte-part", name: "Tarte de saison", price: 4.2, note: "La part" },
+      { id: "eclair", name: "Éclair au chocolat", price: 3.5 },
+      { id: "flan", name: "Flan pâtissier", price: 3.2, note: "La part", tag: "Star" },
+      { id: "tropezienne", name: "Tropézienne", price: 4.5 },
+      { id: "parisbrest", name: "Paris-brest", price: 4.8 },
     ],
   },
 ];
+
+export const allProducts = productCategories.flatMap((c) => c.products);
 
 export type Cake = { id: string; name: string; pricePerPart: number; desc: string };
 
@@ -179,10 +185,24 @@ export const timeline = [
   { time: "6 h 30", title: "La première fournée", text: "Cuisson sur sole, porte ouverte au quartier. Croissants et baguettes sortent ensemble, encore chantants.", photo: "croissants" as const },
 ];
 
+// Fournées du jour (heure de sortie du four, en minutes depuis minuit).
 export const bakes = [
-  { time: "6 h 30", what: "Baguettes & viennoiseries" },
-  { time: "11 h 30", what: "Pains spéciaux & fougasses" },
-  { time: "16 h 30", what: "Baguettes du soir" },
+  { at: 6 * 60 + 30, what: "Baguettes & croissants", detail: "La première fournée, encore chantante." },
+  { at: 8 * 60, what: "Pains au levain", detail: "Campagne, complet, épeautre." },
+  { at: 11 * 60 + 30, what: "Fougasses & tartes", detail: "Juste à temps pour midi." },
+  { at: 13 * 60 + 30, what: "Brioches & chaussons", detail: "Pour le goûter des petits et des grands." },
+  { at: 16 * 60 + 30, what: "Baguettes du soir", detail: "Croustillantes pour le dîner." },
+];
+
+// Le pain du jour : une spécialité différente chaque jour (0 = dimanche).
+export const breadOfDay = [
+  { dow: 2, name: "Pain aux noix", text: "Noix du Périgord, levain doux." },
+  { dow: 3, name: "Pain de seigle", text: "Mie dense, parfait avec les huîtres." },
+  { dow: 4, name: "Petit épeautre", text: "Farine de Haute-Provence, goût de noisette." },
+  { dow: 5, name: "Pain aux figues", text: "Figues séchées et une pointe d'anis." },
+  { dow: 6, name: "Grand épeautre", text: "La miche de 1 kg à partager." },
+  { dow: 0, name: "Brioche feuilletée", text: "Le dimanche, on se fait plaisir." },
+  { dow: 1, name: "Jour de repos", text: "Le four se repose, nous aussi." },
 ];
 
 // Avis fictifs, pour la démonstration.

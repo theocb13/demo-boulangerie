@@ -22,8 +22,8 @@ export default function OpenStatus({ tone = "light" }: { tone?: "light" | "dark"
   const now = useParisNow();
   const base =
     tone === "dark"
-      ? "bg-flour/95 text-crust"
-      : "bg-white text-crust border border-crust/10";
+      ? "bg-cream text-bleu border-2 border-bleu"
+      : "bg-white text-bleu border-2 border-bleu";
 
   if (!now) {
     return <span className={`inline-flex w-fit min-h-9 items-center rounded-full px-4 py-2 text-sm font-semibold ${base}`}>Horaires ci-dessous</span>;

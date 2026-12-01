@@ -2,106 +2,91 @@
 
 import { useEffect, useState } from "react";
 import { bakery } from "@/lib/data";
+import { Stamp } from "./Logo";
 
 const links = [
-  { href: "#carte", label: "La carte" },
+  { href: "#fournees", label: "Fournées" },
+  { href: "#vitrine", label: "La vitrine" },
+  { href: "#gateaux", label: "Gâteaux" },
   { href: "#fournil", label: "Le fournil" },
-  { href: "#commander", label: "Gâteaux" },
-  { href: "#infos", label: "Horaires & accès" },
+  { href: "#infos", label: "Infos" },
 ];
-
-function Wheat({ className = "" }: { className?: string }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 22V8" />
-      <path d="M12 8c0-2.5 1.5-4.5 0-6-1.5 1.5 0 3.5 0 6Z" />
-      <path d="M12 12c-2.5 0-4.5-1.5-4.5-4 2.5 0 4.5 1.5 4.5 4Zm0 0c2.5 0 4.5-1.5 4.5-4-2.5 0-4.5 1.5-4.5 4Z" />
-      <path d="M12 16.5c-2.5 0-4.5-1.5-4.5-4 2.5 0 4.5 1.5 4.5 4Zm0 0c2.5 0 4.5-1.5 4.5-4-2.5 0-4.5 1.5-4.5 4Z" />
-    </svg>
-  );
-}
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [alert, setAlert] = useState(true);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+  }, []);
 
   return (
-    <header
-      className={`sticky top-0 z-40 transition-[background-color,box-shadow] duration-300 ${
-        scrolled || open ? "bg-flour/95 shadow-[0_1px_0_rgb(43_29_20/0.1)] backdrop-blur" : "bg-flour"
-      }`}
-    >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 md:px-8">
-        <a href="#top" className="flex items-center gap-2.5" aria-label={`${bakery.name}, retour en haut de page`}>
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-crust text-honey">
-            <Wheat className="h-5 w-5" />
-          </span>
-          <span className="flex flex-col leading-none">
-            <span className="font-display text-[1.45rem] md:text-[1.65rem]">{bakery.name}</span>
-            <span className="mt-1 text-[10.5px] font-bold tracking-[0.22em] text-muted uppercase">Depuis {bakery.founded}</span>
-          </span>
-        </a>
-
-        <nav aria-label="Navigation principale" className="hidden items-center gap-7 text-[15px] font-semibold lg:flex">
-          {links.map((l) => (
-            <a key={l.href} href={l.href} className="rounded-full px-1 py-1 transition-colors hover:text-rust">
-              {l.label}
-            </a>
-          ))}
-          <a href="#commander" className="rounded-full bg-crust px-5 py-3 text-flour transition-colors hover:bg-rust">
-            Commander un gâteau
+    <header className="sticky top-0 z-40">
+      {alert && (
+        <div className="relative bg-tomate px-12 py-2 text-center text-sm font-semibold text-white">
+          <a href="#gateaux" className="underline-offset-4 hover:underline">
+            Nouveau : la galette des rois se précommande dès maintenant <span aria-hidden="true">→</span>
           </a>
-        </nav>
-
-        <button
-          type="button"
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-crust/15 lg:hidden"
-          aria-expanded={open}
-          aria-controls="menu-mobile"
-          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-            {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 8h16M4 16h10" />}
-          </svg>
-        </button>
-      </div>
-
-      {open && (
-        <nav id="menu-mobile" aria-label="Navigation mobile" className="paper h-[calc(100dvh-4.25rem)] overflow-y-auto bg-flour px-5 pt-4 pb-10 lg:hidden">
-          <ul className="flex flex-col">
-            {links.map((l, i) => (
-              <li key={l.href} className="rise border-b border-crust/10" style={{ animationDelay: `${i * 50}ms` }}>
-                <a href={l.href} onClick={() => setOpen(false)} className="flex items-center justify-between py-5 font-display text-[2rem]">
-                  {l.label}
-                  <span aria-hidden="true" className="text-xl text-rust">→</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <a href="#commander" onClick={() => setOpen(false)} className="mt-8 block rounded-full bg-rust px-5 py-4 text-center text-lg font-bold text-white">
-            Commander un gâteau
-          </a>
-          <div className="mt-8 flex flex-col gap-1 text-muted">
-            <a href={bakery.phoneHref} className="text-lg font-bold text-crust">{bakery.phone}</a>
-            <span>{bakery.address}</span>
-          </div>
-        </nav>
+          <button type="button" onClick={() => setAlert(false)} aria-label="Masquer l'annonce" className="absolute top-1/2 right-2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full hover:bg-white/15">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
       )}
+
+      <div className="px-3 pt-3 md:px-6">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border-2 border-bleu bg-cream/95 py-1.5 pr-1.5 pl-2 shadow-[0_6px_0_var(--color-bleu)] backdrop-blur">
+          <a href="#top" className="flex items-center gap-2" aria-label={`${bakery.name}, retour en haut de page`}>
+            <Stamp text="DEPUIS 1998 · AU LEVAIN · " className="h-12 w-12 rounded-full bg-butter text-bleu" />
+            <span className="chunky text-xl md:text-2xl">Les Mies Dorées</span>
+          </a>
+
+          <nav aria-label="Navigation principale" className="hidden items-center gap-1 lg:flex">
+            {links.map((l) => (
+              <a key={l.href} href={l.href} className="rounded-full px-4 py-2.5 font-semibold transition-colors hover:bg-butter">
+                {l.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-1.5">
+            <a href="#vitrine" className="hidden min-h-11 items-center rounded-full bg-bleu px-5 font-bold text-cream transition-colors hover:bg-tomate sm:inline-flex">
+              Réserver mon pain
+            </a>
+            <button
+              type="button"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-butter lg:hidden"
+              aria-expanded={open}
+              aria-controls="menu-mobile"
+              aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+              onClick={() => setOpen((v) => !v)}
+            >
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+                {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 8h16M4 16h16" />}
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        {open && (
+          <nav id="menu-mobile" aria-label="Navigation mobile" className="pop mx-auto mt-3 max-w-6xl rounded-[2rem] bg-bleu p-4 text-cream lg:hidden">
+            <ul className="flex flex-col">
+              {links.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} onClick={() => setOpen(false)} className="chunky flex items-center justify-between rounded-2xl px-4 py-3 text-4xl hover:bg-white/10">
+                    {l.label}
+                    <span aria-hidden="true" className="text-butter">→</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a href={bakery.phoneHref} className="mt-3 block rounded-full bg-butter px-5 py-4 text-center font-bold text-bleu">
+              Appeler · {bakery.phone}
+            </a>
+          </nav>
+        )}
+      </div>
     </header>
   );
 }

@@ -1,9 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/manrope";
-import "@fontsource/dm-serif-display";
-import "@fontsource/dm-serif-display/400-italic.css";
+import localFont from "next/font/local";
 import "./globals.css";
 import { bakery, photos } from "@/lib/data";
+
+// Polices auto-hébergées et préchargées : Bricolage Grotesque (titres), Figtree (texte), Caveat (mots manuscrits).
+const bricolage = localFont({
+  src: "../../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2",
+  variable: "--font-bricolage",
+  weight: "200 800",
+  display: "swap",
+});
+const figtree = localFont({
+  src: "../../node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2",
+  variable: "--font-figtree",
+  weight: "300 900",
+  display: "swap",
+});
+const caveat = localFont({
+  src: "../../node_modules/@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2",
+  variable: "--font-caveat",
+  weight: "400 700",
+  display: "swap",
+  preload: false,
+});
 
 const title = "Les Mies Dorées — Boulangerie artisanale à Toulon (site de démonstration)";
 const description =
@@ -31,12 +50,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fbf7f0",
+  themeColor: "#fff5e1",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className="antialiased">
+    <html lang="fr" className={`${bricolage.variable} ${figtree.variable} ${caveat.variable} antialiased`}>
       <body className="min-h-screen">{children}</body>
     </html>
   );

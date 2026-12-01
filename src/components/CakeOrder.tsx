@@ -26,7 +26,7 @@ function pickupSlots(iso: string) {
   return out;
 }
 
-const inputCls = "w-full rounded-xl border border-crust/15 bg-flour px-4 py-3 text-base font-normal";
+const inputCls = "w-full min-h-12 rounded-2xl border-2 border-bleu bg-cream px-4 py-3 text-base font-normal";
 
 export default function CakeOrder() {
   const now = useParisNow();
@@ -48,16 +48,16 @@ export default function CakeOrder() {
 
   if (done) {
     return (
-      <div role="status" className="flex flex-col items-center gap-5 rounded-3xl bg-white p-8 text-center md:p-12">
-        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-olive text-white">
+      <div role="status" className="flex flex-col items-center gap-5 rounded-[2rem] border-2 border-bleu bg-white p-8 text-center shadow-[0_8px_0_var(--color-bleu)] md:p-12">
+        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-butter text-bleu">
           <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
         </span>
-        <h3 className="font-display text-3xl md:text-4xl">Merci {name.split(" ")[0]}, c&apos;est commandé !</h3>
-        <p className="max-w-lg text-lg leading-relaxed text-muted">
-          {cake.name} pour {parts} personnes, à retirer le <strong className="text-crust">{longFmt.format(new Date(`${date}T00:00:00Z`))}</strong> à{" "}
-          <strong className="text-crust">{fmtTime(time)}</strong>. Total : <strong className="text-crust">{euro.format(total)}</strong>, réglé au retrait.
+        <h3 className="chunky text-4xl md:text-5xl">Merci {name.split(" ")[0]}, c&apos;est commandé !</h3>
+        <p className="max-w-lg text-lg leading-relaxed text-bleu/70">
+          {cake.name} pour {parts} personnes, à retirer le <strong className="text-bleu">{longFmt.format(new Date(`${date}T00:00:00Z`))}</strong> à{" "}
+          <strong className="text-bleu">{fmtTime(time)}</strong>. Total : <strong className="text-bleu">{euro.format(total)}</strong>, réglé au retrait.
         </p>
-        <p className="rounded-xl bg-wheat px-4 py-3 text-sm text-muted">Démonstration : aucune commande n&apos;a été envoyée.</p>
+        <p className="rounded-xl bg-cream px-4 py-3 text-sm text-bleu/70">Démonstration : aucune commande n&apos;a été envoyée.</p>
         <button
           type="button"
           onClick={() => {
@@ -66,7 +66,7 @@ export default function CakeOrder() {
             setTime("");
             setMessage("");
           }}
-          className="min-h-12 rounded-full border border-crust px-6 py-3 font-semibold hover:bg-crust hover:text-flour"
+          className="min-h-12 rounded-full border-2 border-bleu px-6 py-3 font-bold hover:bg-butter"
         >
           Passer une autre commande
         </button>
@@ -81,38 +81,38 @@ export default function CakeOrder() {
         if (closedDay || !time) return;
         setDone(true);
       }}
-      className="grid gap-8 rounded-3xl bg-white p-5 md:grid-cols-[1fr_340px] md:p-10"
+      className="grid gap-8 rounded-[2rem] border-2 border-bleu bg-white p-5 shadow-[0_8px_0_var(--color-bleu)] md:grid-cols-[1fr_340px] md:p-10"
     >
       <div className="flex flex-col gap-8">
         <fieldset>
-          <legend className="mb-4 font-display text-2xl">1. Choisissez votre gâteau</legend>
+          <legend className="mb-4 chunky text-3xl">1. Choisissez votre gâteau</legend>
           <div className="grid gap-3 sm:grid-cols-2">
             {cakes.map((c) => (
               <label
                 key={c.id}
-                className={`flex cursor-pointer flex-col gap-1 rounded-2xl border p-4 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-rust ${
-                  cakeId === c.id ? "border-rust bg-rust/5" : "border-crust/10 hover:border-rust/60"
+                className={`flex cursor-pointer flex-col gap-1 rounded-2xl border-2 p-4 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-tomate ${
+                  cakeId === c.id ? "border-bleu bg-butter" : "border-bleu/15 hover:border-bleu"
                 }`}
               >
                 <input type="radio" name="cake" value={c.id} checked={cakeId === c.id} onChange={() => setCakeId(c.id)} className="sr-only" />
                 <span className="flex items-baseline justify-between gap-3">
                   <span className="font-bold">{c.name}</span>
-                  <span className="text-sm whitespace-nowrap text-muted">{euro.format(c.pricePerPart)} / part</span>
+                  <span className="text-sm whitespace-nowrap text-bleu/70">{euro.format(c.pricePerPart)} / part</span>
                 </span>
-                <span className="text-sm leading-snug text-muted">{c.desc}</span>
+                <span className="text-sm leading-snug text-bleu/70">{c.desc}</span>
               </label>
             ))}
           </div>
         </fieldset>
 
         <fieldset>
-          <legend className="mb-4 font-display text-2xl">2. Pour combien de personnes ?</legend>
+          <legend className="mb-4 chunky text-3xl">2. Pour combien de personnes ?</legend>
           <div className="flex flex-wrap gap-2">
             {partOptions.map((p) => (
               <label
                 key={p}
-                className={`flex min-h-12 min-w-14 cursor-pointer items-center justify-center rounded-xl border px-4 font-bold transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-rust ${
-                  parts === p ? "border-rust bg-rust text-white" : "border-crust/15 hover:border-rust/60"
+                className={`flex min-h-12 min-w-14 cursor-pointer items-center justify-center rounded-full border-2 px-4 font-bold transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-tomate ${
+                  parts === p ? "border-bleu bg-bleu text-cream" : "border-bleu/20 hover:border-bleu"
                 }`}
               >
                 <input type="radio" name="parts" value={p} checked={parts === p} onChange={() => setParts(p)} className="sr-only" />
@@ -123,7 +123,7 @@ export default function CakeOrder() {
         </fieldset>
 
         <fieldset className="grid gap-4 sm:grid-cols-2">
-          <legend className="mb-4 font-display text-2xl">3. Retrait en boutique</legend>
+          <legend className="mb-4 chunky text-3xl">3. Retrait en boutique</legend>
           <label className="flex flex-col gap-2 text-sm font-semibold">
             Date (48 h minimum)
             <input
@@ -139,7 +139,7 @@ export default function CakeOrder() {
               aria-describedby="date-help"
               className={inputCls}
             />
-            <span id="date-help" className={`text-xs font-normal ${closedDay ? "text-red-700" : "text-muted"}`}>
+            <span id="date-help" className={`text-xs font-normal ${closedDay ? "text-red-700" : "text-bleu/70"}`}>
               {closedDay ? "La boutique est fermée ce jour-là, choisissez une autre date." : "Fermé le lundi."}
             </span>
           </label>
@@ -157,7 +157,7 @@ export default function CakeOrder() {
         </fieldset>
 
         <fieldset className="grid gap-4 sm:grid-cols-2">
-          <legend className="mb-4 font-display text-2xl">4. Vos coordonnées</legend>
+          <legend className="mb-4 chunky text-3xl">4. Vos coordonnées</legend>
           <label className="flex flex-col gap-2 text-sm font-semibold">
             Prénom et nom
             <input required autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className={inputCls} />
@@ -176,34 +176,34 @@ export default function CakeOrder() {
             />
           </label>
           <label className="flex flex-col gap-2 text-sm font-semibold sm:col-span-2">
-            Message sur le gâteau <span className="font-normal text-muted">(facultatif, 30 caractères max.)</span>
+            Message sur le gâteau <span className="font-normal text-bleu/70">(facultatif, 30 caractères max.)</span>
             <input maxLength={30} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Joyeux anniversaire Léa" className={inputCls} />
           </label>
         </fieldset>
       </div>
 
-      <aside aria-label="Récapitulatif de la commande" className="flex h-fit flex-col gap-4 rounded-2xl bg-wheat/60 p-6 md:sticky md:top-24">
-        <p className="text-sm font-bold tracking-[0.12em] text-rust uppercase">Votre commande</p>
+      <aside aria-label="Récapitulatif de la commande" className="flex h-fit flex-col gap-4 scallop-b rounded-t-[1.5rem] bg-butter p-6 pb-10 md:sticky md:top-28">
+        <p className="hand text-3xl text-tomate">Votre commande</p>
         <dl className="flex flex-col gap-3 text-[15px]">
-          <div className="flex justify-between gap-4"><dt className="text-muted">Gâteau</dt><dd className="text-right font-semibold">{cake.name}</dd></div>
-          <div className="flex justify-between gap-4"><dt className="text-muted">Parts</dt><dd className="font-semibold">{parts}</dd></div>
+          <div className="flex justify-between gap-4"><dt className="text-bleu/70">Gâteau</dt><dd className="text-right font-semibold">{cake.name}</dd></div>
+          <div className="flex justify-between gap-4"><dt className="text-bleu/70">Parts</dt><dd className="font-semibold">{parts}</dd></div>
           <div className="flex justify-between gap-4">
-            <dt className="text-muted">Retrait</dt>
+            <dt className="text-bleu/70">Retrait</dt>
             <dd className="text-right font-semibold first-letter:uppercase">
               {date && !closedDay ? longFmt.format(new Date(`${date}T00:00:00Z`)) : "—"}
               {time && ` · ${fmtTime(time)}`}
             </dd>
           </div>
           {message && (
-            <div className="flex justify-between gap-4"><dt className="text-muted">Message</dt><dd className="text-right font-semibold">« {message} »</dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-bleu/70">Message</dt><dd className="text-right font-semibold">« {message} »</dd></div>
           )}
-          <div className="flex items-baseline justify-between gap-4 border-t border-crust/15 pt-3">
+          <div className="flex items-baseline justify-between gap-4 border-t border-bleu/20 pt-3">
             <dt className="font-bold">Total</dt>
-            <dd className="font-display text-3xl" aria-live="polite">{euro.format(total)}</dd>
+            <dd className="chunky text-4xl" aria-live="polite">{euro.format(total)}</dd>
           </div>
         </dl>
-        <p className="text-xs leading-relaxed text-muted">Règlement en boutique au retrait. Vos coordonnées servent uniquement à préparer votre commande.</p>
-        <button type="submit" className="min-h-12 rounded-full bg-rust px-6 py-3 font-bold text-white transition-colors hover:bg-rust-dark">
+        <p className="text-xs leading-relaxed text-bleu/70">Règlement en boutique au retrait. Vos coordonnées servent uniquement à préparer votre commande.</p>
+        <button type="submit" className="min-h-12 rounded-full bg-tomate px-6 py-3 font-bold text-white transition-colors hover:bg-tomate-dark">
           Valider ma commande
         </button>
       </aside>

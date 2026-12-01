@@ -1,113 +1,136 @@
 @import "tailwindcss";
 
+/* Les Mies Dorées — direction « packaging joyeux » : bleu farine, beurre, tomate, rose dragée. */
 @theme {
-  --color-flour: #fbf7f0;
-  --color-wheat: #efe3cc;
-  --color-crust: #2b1d14;
-  --color-muted: #6a5646;
-  --color-rust: #a4511c;
-  --color-rust-dark: #87411a;
-  --color-olive: #4d5a2f;
-  --color-honey: #e8b56a;
-  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "DM Serif Display", ui-serif, Georgia, serif;
+  --color-cream: #fff5e1;
+  --color-bleu: #1f3b95;
+  --color-bleu-deep: #142a70;
+  --color-butter: #ffd25e;
+  --color-tomate: #e8502e;
+  --color-tomate-dark: #c4391a;
+  --color-croute: #8a4b22;
+  --color-rose: #f9c6cf;
+  --color-mint: #c4e6d2;
+}
+
+@theme inline {
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-hand: var(--font-caveat), "Comic Sans MS", cursive;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 6rem;
 }
 
 body {
-  background: var(--color-flour);
-  color: var(--color-crust);
-  font-family: var(--font-sans);
+  background: var(--color-cream);
+  color: var(--color-bleu);
+  font-family: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
 }
 
 ::selection {
-  background: var(--color-rust);
-  color: #fff;
+  background: var(--color-butter);
+  color: var(--color-bleu);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-rust);
+  outline: 3px solid var(--color-tomate);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
-/* Petit titre de section */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-.eyebrow::before {
-  content: "✦";
-  font-size: 0.75rem;
+/* Titres Bricolage : gras, serrés, un peu condensés */
+.chunky {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: "wdth" 82;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
 }
 
-/* Bandeau qui défile */
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.marquee {
-  animation: marquee 45s linear infinite;
+.hand {
+  font-family: var(--font-hand);
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
-/* Macaron qui tourne */
-@keyframes spin-slow {
+/* Nappe vichy */
+.vichy {
+  background-color: var(--color-cream);
+  background-image:
+    linear-gradient(90deg, color-mix(in oklab, var(--color-tomate) 22%, transparent) 50%, transparent 50%),
+    linear-gradient(color-mix(in oklab, var(--color-tomate) 22%, transparent) 50%, transparent 50%);
+  background-size: 36px 36px;
+}
+
+/* Bord festonné, comme un napperon ou un sachet */
+.scallop-b {
+  --s: 22px;
+  mask: radial-gradient(var(--s) at 50% calc(100% + var(--s) * 0.35), #0000 98%, #000) 50% / calc(var(--s) * 1.9) 100%;
+}
+.scallop-t {
+  --s: 22px;
+  mask: radial-gradient(var(--s) at 50% calc(var(--s) * -0.35), #0000 98%, #000) 50% / calc(var(--s) * 1.9) 100%;
+}
+
+/* Arche (photos du fournil) */
+.arch {
+  border-radius: 999px 999px 1.5rem 1.5rem;
+}
+
+/* Tampon qui tourne */
+@keyframes spin {
   to {
     transform: rotate(360deg);
   }
 }
 .spin-slow {
-  animation: spin-slow 22s linear infinite;
+  animation: spin 24s linear infinite;
 }
 
-/* Apparition douce au défilement (navigateurs compatibles uniquement) */
-@supports (animation-timeline: view()) {
-  @keyframes reveal {
-    from {
-      opacity: 0;
-      transform: translateY(2rem);
-    }
+/* Petit rebond des autocollants */
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(var(--r, -6deg));
   }
-  .reveal {
-    animation: reveal linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 40%;
+  50% {
+    transform: rotate(calc(var(--r, -6deg) * -0.4)) scale(1.04);
   }
 }
+.sticker {
+  transform: rotate(var(--r, -6deg));
+}
+.sticker:hover {
+  animation: wobble 0.6s ease-in-out;
+}
 
-/* Entrée du héros */
-@keyframes rise {
+/* Barre de défilement masquée */
+.no-bar {
+  scrollbar-width: none;
+}
+.no-bar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes pop {
   from {
     opacity: 0;
-    transform: translateY(1rem);
+    transform: translateY(1.25rem) scale(0.96);
   }
 }
-.rise {
-  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+.pop {
+  animation: pop 0.7s cubic-bezier(0.2, 0.8, 0.2, 1.2) both;
 }
 
-/* Points de conduite de la carte */
-.leader {
-  flex: 1;
-  min-width: 1rem;
-  border-bottom: 1px dotted color-mix(in oklab, currentColor 40%, transparent);
-  transform: translateY(-0.3rem);
-}
-
-/* Texture papier légère */
-.paper {
-  background-image: radial-gradient(color-mix(in oklab, var(--color-crust) 7%, transparent) 1px, transparent 1px);
-  background-size: 18px 18px;
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: pop linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -120,4 +143,14 @@ body {
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* Bandeau qui défile */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 36s linear infinite;
 }
