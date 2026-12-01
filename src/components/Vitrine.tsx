@@ -189,7 +189,7 @@ export default function Vitrine() {
                   <button type="submit" className="min-h-14 rounded-full bg-tomate text-lg font-bold text-white transition-colors hover:bg-tomate-dark">
                     Mettre de côté · {euro.format(total)}
                   </button>
-                  <p className="text-center text-xs text-bleu/70">Règlement en boutique, sans frais. Démonstration : rien n&apos;est envoyé.</p>
+                  <p className="text-center text-xs text-bleu/80">Règlement en boutique, sans frais. Démonstration : rien n&apos;est envoyé.</p>
                 </>
               )}
             </form>

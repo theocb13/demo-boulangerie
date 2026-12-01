@@ -42,11 +42,11 @@ export default function AccessMap({ label, landmarks }: { label: string; landmar
         </g>
         {/* repère */}
         <g transform="translate(365 165)">
-          <circle r="34" fill="#e8502e" opacity="0.15">
+          <circle r="34" fill="#d1401c" opacity="0.15">
             <animate attributeName="r" values="18;38;18" dur="2.6s" repeatCount="indefinite" />
             <animate attributeName="opacity" values="0.35;0;0.35" dur="2.6s" repeatCount="indefinite" />
           </circle>
-          <path d="M0 0 C-14 -18 -20 -26 -20 -38 a20 20 0 0 1 40 0 c0 12 -6 20 -20 38Z" fill="#e8502e" />
+          <path d="M0 0 C-14 -18 -20 -26 -20 -38 a20 20 0 0 1 40 0 c0 12 -6 20 -20 38Z" fill="#d1401c" />
           <circle cy="-38" r="7" fill="#fff5e1" />
         </g>
       </svg>

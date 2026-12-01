@@ -87,7 +87,7 @@ export default function Fournees() {
                 </span>
               </span>
               <span className="text-lg leading-tight font-bold">{b.what}</span>
-              <span className={`text-sm ${isNext ? "text-white/85" : "text-bleu/70"}`}>{b.detail}</span>
+              <span className={`text-sm ${isNext ? "text-white/85" : "text-bleu/80"}`}>{b.detail}</span>
             </li>
           );
         })}

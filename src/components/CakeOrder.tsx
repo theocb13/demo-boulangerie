@@ -53,11 +53,11 @@ export default function CakeOrder() {
           <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
         </span>
         <h3 className="chunky text-4xl md:text-5xl">Merci {name.split(" ")[0]}, c&apos;est commandé !</h3>
-        <p className="max-w-lg text-lg leading-relaxed text-bleu/70">
+        <p className="max-w-lg text-lg leading-relaxed text-bleu/80">
           {cake.name} pour {parts} personnes, à retirer le <strong className="text-bleu">{longFmt.format(new Date(`${date}T00:00:00Z`))}</strong> à{" "}
           <strong className="text-bleu">{fmtTime(time)}</strong>. Total : <strong className="text-bleu">{euro.format(total)}</strong>, réglé au retrait.
         </p>
-        <p className="rounded-xl bg-cream px-4 py-3 text-sm text-bleu/70">Démonstration : aucune commande n&apos;a été envoyée.</p>
+        <p className="rounded-xl bg-cream px-4 py-3 text-sm text-bleu/80">Démonstration : aucune commande n&apos;a été envoyée.</p>
         <button
           type="button"
           onClick={() => {
@@ -97,9 +97,9 @@ export default function CakeOrder() {
                 <input type="radio" name="cake" value={c.id} checked={cakeId === c.id} onChange={() => setCakeId(c.id)} className="sr-only" />
                 <span className="flex items-baseline justify-between gap-3">
                   <span className="font-bold">{c.name}</span>
-                  <span className="text-sm whitespace-nowrap text-bleu/70">{euro.format(c.pricePerPart)} / part</span>
+                  <span className="text-sm whitespace-nowrap text-bleu/80">{euro.format(c.pricePerPart)} / part</span>
                 </span>
-                <span className="text-sm leading-snug text-bleu/70">{c.desc}</span>
+                <span className="text-sm leading-snug text-bleu/80">{c.desc}</span>
               </label>
             ))}
           </div>
@@ -139,7 +139,7 @@ export default function CakeOrder() {
               aria-describedby="date-help"
               className={inputCls}
             />
-            <span id="date-help" className={`text-xs font-normal ${closedDay ? "text-red-700" : "text-bleu/70"}`}>
+            <span id="date-help" className={`text-xs font-normal ${closedDay ? "text-red-700" : "text-bleu/80"}`}>
               {closedDay ? "La boutique est fermée ce jour-là, choisissez une autre date." : "Fermé le lundi."}
             </span>
           </label>
@@ -176,7 +176,7 @@ export default function CakeOrder() {
             />
           </label>
           <label className="flex flex-col gap-2 text-sm font-semibold sm:col-span-2">
-            Message sur le gâteau <span className="font-normal text-bleu/70">(facultatif, 30 caractères max.)</span>
+            Message sur le gâteau <span className="font-normal text-bleu/80">(facultatif, 30 caractères max.)</span>
             <input maxLength={30} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Joyeux anniversaire Léa" className={inputCls} />
           </label>
         </fieldset>
@@ -185,24 +185,24 @@ export default function CakeOrder() {
       <aside aria-label="Récapitulatif de la commande" className="flex h-fit flex-col gap-4 scallop-b rounded-t-[1.5rem] bg-butter p-6 pb-10 md:sticky md:top-28">
         <p className="hand text-3xl text-tomate">Votre commande</p>
         <dl className="flex flex-col gap-3 text-[15px]">
-          <div className="flex justify-between gap-4"><dt className="text-bleu/70">Gâteau</dt><dd className="text-right font-semibold">{cake.name}</dd></div>
-          <div className="flex justify-between gap-4"><dt className="text-bleu/70">Parts</dt><dd className="font-semibold">{parts}</dd></div>
+          <div className="flex justify-between gap-4"><dt className="text-bleu/80">Gâteau</dt><dd className="text-right font-semibold">{cake.name}</dd></div>
+          <div className="flex justify-between gap-4"><dt className="text-bleu/80">Parts</dt><dd className="font-semibold">{parts}</dd></div>
           <div className="flex justify-between gap-4">
-            <dt className="text-bleu/70">Retrait</dt>
+            <dt className="text-bleu/80">Retrait</dt>
             <dd className="text-right font-semibold first-letter:uppercase">
               {date && !closedDay ? longFmt.format(new Date(`${date}T00:00:00Z`)) : "—"}
               {time && ` · ${fmtTime(time)}`}
             </dd>
           </div>
           {message && (
-            <div className="flex justify-between gap-4"><dt className="text-bleu/70">Message</dt><dd className="text-right font-semibold">« {message} »</dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-bleu/80">Message</dt><dd className="text-right font-semibold">« {message} »</dd></div>
           )}
           <div className="flex items-baseline justify-between gap-4 border-t border-bleu/20 pt-3">
             <dt className="font-bold">Total</dt>
             <dd className="chunky text-4xl" aria-live="polite">{euro.format(total)}</dd>
           </div>
         </dl>
-        <p className="text-xs leading-relaxed text-bleu/70">Règlement en boutique au retrait. Vos coordonnées servent uniquement à préparer votre commande.</p>
+        <p className="text-xs leading-relaxed text-bleu/80">Règlement en boutique au retrait. Vos coordonnées servent uniquement à préparer votre commande.</p>
         <button type="submit" className="min-h-12 rounded-full bg-tomate px-6 py-3 font-bold text-white transition-colors hover:bg-tomate-dark">
           Valider ma commande
         </button>

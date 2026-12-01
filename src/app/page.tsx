@@ -219,7 +219,7 @@ export default function Home() {
                 <p className="text-lg leading-relaxed font-medium">« {r.text} »</p>
                 <p className="mt-auto">
                   <span className="hand block text-3xl">{r.name}</span>
-                  <span className="text-sm font-semibold text-bleu/70">{r.product}</span>
+                  <span className="text-sm font-semibold text-bleu/80">{r.product}</span>
                 </p>
               </li>
             ))}

@@ -27,7 +27,7 @@ export default function BreadOfDay() {
             {isToday && <span className="hand absolute -top-6 left-3 text-2xl text-tomate">aujourd&apos;hui !</span>}
             <span className="chunky text-3xl">{short[b.dow]}</span>
             <span className="leading-tight font-bold">{b.name}</span>
-            <span className={`text-sm ${isToday ? "text-white/85" : "text-bleu/70"}`}>{b.text}</span>
+            <span className={`text-sm ${isToday ? "text-white/85" : "text-bleu/80"}`}>{b.text}</span>
           </li>
         );
       })}
