@@ -278,7 +278,7 @@ export default function Home() {
           </div>
           <div className="mt-14 flex flex-col gap-4 border-t border-cream/15 py-8 text-sm text-cream/70 md:flex-row md:items-center md:justify-between">
             <p>
-              <strong className="font-bold text-cream">Site de démonstration réalisé par Théo</strong>, développeur web freelance. Les Mies Dorées est une entreprise fictive : adresse, téléphone et avis sont inventés.
+              <strong className="font-bold text-cream">Site de démonstration réalisé par <a href="https://theo-dev-silk.vercel.app" className="underline underline-offset-4">Théo</a></strong>, développeur web freelance. Les Mies Dorées est une entreprise fictive : adresse, téléphone et avis sont inventés.
             </p>
             <Link href="/mentions-legales" className="shrink-0 underline underline-offset-4 hover:text-cream">Mentions légales</Link>
           </div>
@@ -295,9 +295,9 @@ export default function Home() {
       </footer>
 
       {/* Badge démo */}
-      <p className="fixed bottom-4 left-4 z-20 hidden rounded-full border-2 border-bleu bg-butter px-3.5 py-2 text-xs font-bold md:block">
+      <a href="https://theo-dev-silk.vercel.app" className="fixed bottom-4 left-4 z-20 hidden rounded-full border-2 border-bleu bg-butter px-3.5 py-2 text-xs font-bold md:block hover:underline">
         Démo · site réalisé par Théo
-      </p>
+      </a>
     </>
   );
 }
